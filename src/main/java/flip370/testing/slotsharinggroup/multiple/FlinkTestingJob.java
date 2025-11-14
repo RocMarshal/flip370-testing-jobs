@@ -26,7 +26,7 @@ public class FlinkTestingJob {
                 .addSink(new DiscardingSink<>())                
                 .setParallelism(20);
 
-        SlotSharingGroup ssg2 = SlotSharingGroup.newBuilder("ssg2").setCpuCores(0.1).setManagedMemoryMB(32).setTaskHeapMemoryMB(16).setTaskOffHeapMemoryMB(16).build();
+        String ssg2 = "ssg2";
         senv
                 .addSource(new SourceFunctionWithOptionalError(errorInterval))
                 .slotSharingGroup(ssg2)
